@@ -47,7 +47,7 @@ export const fixtures: RuleFixtures = {
       text: "The message barely got through the crowded room.",
       note: "'barely' present but not the fixed phrase 'barely above a whisper' (also avoids the sibling gesture lexicon's 'whisper' entry — see claude-fiction-gestures.ts)",
     },
-    { text: "That was something else, but not entirely unexpected.", note: "'something else' and 'entirely' present but not contiguous" },
+    { text: "It was something else, but not entirely unexpected.", note: "'something else' and 'entirely' present but not contiguous" },
     { text: "The paint on the fence had clearly seen a lot of rain.", note: "'seen' present but not the fixed phrase 'seen better days'" },
     { text: "She knew exactly what she was doing the whole time.", note: "the opposite of the held-breath / little-did-she-know frames, no overlap" },
     { text: "The dog chased the ball across the yard.", note: "clean prose, no lexicon phrases at all" },

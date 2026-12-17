@@ -58,6 +58,8 @@ import { ingTackOnRule } from "./rules/ing-tackon.js";
 import { setupTurnRule } from "./rules/setup-turn.js";
 import { staccatoRegisterRule } from "./rules/staccato-register.js";
 import { servesAsDodgeRule } from "./rules/serves-as.js";
+import { frontedOpenerRule } from "./rules/fronted-opener.js";
+import { semicolonRule } from "./rules/semicolon.js";
 
 export const RULES: readonly TropeRule[] = [
   // --- lexical ---
@@ -87,10 +89,12 @@ export const RULES: readonly TropeRule[] = [
   colonRevealRule, // claude-isms (#34) — the setup-label colon
   contrastTailRule, // claude-isms (#34) — the trailing ", not X" dismissal
   falseRangeRule,
+  frontedOpenerRule, // #57 — What/Where/Why/Whether/How and "That is" openers: the subject arrives late
   ingTackOnRule,
   mirroredClausesRule,
   reframeRule,
   selfPosedQuestionRule,
+  semicolonRule, // #57 — `;` in prose, table cells included
   servesAsDodgeRule,
   tricolonRule,
   tricolonSeriesRule, // #34 — the comma series the IR rule's Compound path never sees

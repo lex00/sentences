@@ -38,7 +38,13 @@ export type UnitAnalysis = DocUnit & {
 // The whole document, analyzed. Rules see all units in document order so cross-sentence patterns
 // (anaphora, the reframe) and density thresholds are first-class.
 export type DocAnalysis = {
-  text: string; // the original input, untouched
+  text: string; // the text the rules read: the original input, or extractProse's blanked copy of it
+  // The document as the caller wrote it, set only when `text` is the blanked copy (lintDocument with
+  // `markdown`). Same length as `text`, so one span indexes both. A rule that needs what blanking
+  // removed reads it here: table cells are prose to a reader and noise to most rules, so they are
+  // blanked from `text` and the two rules that do lint cells (semicolon, fronted-opener) read them
+  // from `source`. Absent means `text` is already the original.
+  source?: string;
   units: UnitAnalysis[];
 };
 
