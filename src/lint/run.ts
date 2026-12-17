@@ -51,6 +51,7 @@ export type LintOptions = {
 export function lintDocument(text: string, options: LintOptions = {}): Report {
   const rules = enabledRules(options.toggles ?? {}, options.rules ?? RULES);
   const doc = buildDocAnalysis(options.markdown ? extractProse(text) : text);
+  if (options.markdown) doc.source = text;
   const { findings, errors } = runRules(rules, doc, options.strictness ?? DEFAULT_STRICTNESS);
   return buildReport(text, findings, errors, rules);
 }

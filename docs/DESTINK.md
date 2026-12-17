@@ -22,7 +22,7 @@ analyzeDocument (lint/analyze-document.ts)
   │                                  clauses, all mapped back to character offsets
   ▼
 rule engine (lint/engine.ts, registry.ts)
-  │                                  48 TropeRules across four tiers, run over the whole
+  │                                  53 TropeRules across four tiers, run over the whole
   │                                  document; ordered + deduped output, isolated failures
   ▼
 score + report (lint/score.ts, report.ts)
@@ -96,7 +96,7 @@ punctuation.
 
 ### Rule engine
 
-Forty-eight rules across four tiers: lexical (word lists with POS gating), syntactic (structural
+Fifty-three rules across four tiers: lexical (word lists with POS gating), syntactic (structural
 patterns over the Clause IR), formatting (markdown-aware, parser-free), and discourse
 (cross-sentence density: repetition, anaphora, dilution). Density is the deliberate design
 constraint. A prompt-based judge reading one sentence at a time cannot tell "one tricolon is style"
@@ -109,6 +109,16 @@ throws contributes nothing, and everyone else still runs). Every rule ships with
 span, negatives that must stay silent, and cross-rule checks that a negative for one rule doesn't
 trip another. That battery is what keeps a rule's wording from drifting silently as the lexicons
 grow.
+
+Two syntactic rules read table cells, which `extractProse` blanks for every other rule. `DocAnalysis`
+carries an optional `source` (the unblanked text, the same length as `text`) when the document was
+blanked, and `syntactic/semicolon` and `syntactic/fronted-opener` read the rows from it
+(`rules/table-cells.ts`). `syntactic/semicolon` flags every `;` followed by whitespace outside code,
+URLs and entities, and splits the sentence when both halves lowered to whole clauses
+(`fix/fixers/semicolon.ts`). `syntactic/fronted-opener` flags a sentence, list item or table cell that
+opens on what/where/why/whether/how or on `That`, by its first token: the lint path carries no
+constituency tree, and nothing can precede those words inside the sentence. Questions, headings and
+table header rows are exempt, and it has no fix.
 
 Each fixture also declares which profile it belongs to, and the default does real work. A `shape`
 fixture makes a claim about what the rule structurally is — "a trailing phrase opening on `which` is

@@ -3,6 +3,16 @@
 Changes to the published `sentences` package that you would notice using it.
 Internal refactors are left out unless they change a result.
 
+## Unreleased
+
+### Two new rules: semicolons and fronted openers
+
+`syntactic/semicolon` flags every `;` in prose and table cells, outside code, URLs and entities, and
+splits the sentence when both halves are whole clauses. `syntactic/fronted-opener` flags a sentence,
+list item or table cell that opens on what, where, why, whether, how or `That`, and has no fix.
+Questions, headings and table header rows are exempt. Both run in `destink_lint` and `just lint-docs`
+and appear in `destink_rules`.
+
 ## 0.5.1
 
 ### Fix: the arrow suppression in 0.5.0 was too broad
